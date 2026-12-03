@@ -1,0 +1,477 @@
+/* ================================================================
+   Event themes
+   classic / crimson / jade / midnight
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   Crimson · 赤霞
+   ---------------------------------------------------------------- */
+
+body[data-theme="crimson"] {
+  --ink: #2b1112;
+  --ink-2: #5b2d2a;
+  --ink-3: #8c6a60;
+  --paper: #f5e8da;
+  --paper-2: #f0ddcb;
+  --paper-3: #e6cdb7;
+  --cream: #fff8ef;
+  --white: #fffdfa;
+  --line: rgba(83, 35, 30, 0.15);
+  --line-strong: rgba(83, 35, 30, 0.28);
+  --gold: #bb8749;
+  --gold-2: #e4ba7f;
+  --gold-3: #f2ddba;
+  --amber: #9d302d;
+  --red: #9d302d;
+  --green: #4e342a;
+  --espresso: #2a0e0f;
+  --espresso-2: #3b1717;
+  --espresso-3: #4c201d;
+  --theme-accent: #9d302d;
+  --theme-accent-deep: #6f1c1d;
+  --theme-wash: rgba(157, 48, 45, 0.2);
+  --theme-deep: #1c0a09;
+}
+
+body.landing[data-theme="crimson"] {
+  background:
+    radial-gradient(ellipse 70% 58% at 84% 3%, rgba(191, 93, 75, 0.29), transparent 62%),
+    radial-gradient(ellipse 50% 55% at 2% 72%, rgba(154, 75, 58, 0.18), transparent 65%),
+    linear-gradient(122deg, #fbf3e9 0%, #f4e5d6 52%, #ecd4bf 100%);
+}
+
+body.checkin-page[data-theme="crimson"] {
+  background:
+    radial-gradient(ellipse 68% 52% at 88% 4%, rgba(190, 91, 72, 0.3), transparent 64%),
+    radial-gradient(ellipse 44% 52% at 0% 80%, rgba(150, 80, 60, 0.17), transparent 64%),
+    linear-gradient(128deg, #fbf3e9, #f3e3d3 54%, #e9cfb9);
+}
+
+body[data-theme="crimson"] .hero-title em,
+body[data-theme="crimson"] .checkin-title em {
+  color: var(--theme-accent);
+}
+
+body[data-theme="crimson"] .hero-title em::after {
+  background: linear-gradient(90deg, rgba(157, 48, 45, 0.5), rgba(157, 48, 45, 0.05));
+}
+
+body[data-theme="crimson"] .btn-gold {
+  background: linear-gradient(135deg, #be574c, #8f2627);
+  color: #fff8ef;
+  box-shadow: 0 14px 30px -16px rgba(143, 38, 39, 0.75);
+}
+
+body[data-theme="crimson"] .btn-gold:hover {
+  background: linear-gradient(135deg, #cc6558, #a02e2e);
+}
+
+body[data-theme="crimson"] .art-sun {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(123, 46, 37, 0.09) 7px 8px),
+    radial-gradient(circle at 38% 34%, #e9bb92, #ca7159 55%, #983d33 100%);
+  box-shadow: inset -20px -18px 50px rgba(99, 34, 27, 0.22), 0 34px 80px -32px rgba(126, 57, 38, 0.46);
+}
+
+body[data-theme="crimson"] .hero-stamp {
+  border-color: rgba(143, 38, 39, 0.42);
+  color: var(--theme-accent);
+}
+
+body[data-theme="crimson"] .hero-stamp::before {
+  border-color: rgba(143, 38, 39, 0.34);
+}
+
+body.landing[data-theme="crimson"] .invitation {
+  background:
+    radial-gradient(ellipse 60% 90% at 82% 14%, rgba(178, 82, 61, 0.24), transparent 62%),
+    linear-gradient(120deg, #240b0b 0%, #351211 56%, #421b17 100%);
+}
+
+body[data-theme="crimson"] .checkin-event-card {
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(184, 83, 65, 0.28), transparent 65%),
+    linear-gradient(125deg, #290f0f, #3b1716);
+}
+
+body[data-theme="crimson"] .checkin-seal {
+  border-color: rgba(143, 38, 39, 0.38);
+  color: rgba(105, 38, 31, 0.72);
+}
+
+body[data-theme="crimson"] .checkin-panel {
+  border-color: rgba(105, 45, 37, 0.16);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), transparent 50%),
+    rgba(255, 248, 239, 0.76);
+}
+
+body[data-theme="crimson"] .event-ribbon {
+  background: rgba(255, 247, 238, 0.56);
+}
+
+body.ticket-page[data-theme="crimson"] {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(184, 85, 66, 0.3), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 86% 80%, rgba(138, 54, 43, 0.3), transparent 60%),
+    linear-gradient(155deg, #1d0908 0%, #301312 48%, #1d0a09 100%);
+}
+
+body.ticket-page[data-theme="crimson"] .eticket {
+  --notch-color: #250f0d;
+}
+
+body[data-theme="crimson"] .eticket-number strong,
+body[data-theme="crimson"] .eticket-overline,
+body[data-theme="crimson"] .eticket-kind span {
+  color: var(--theme-accent);
+}
+
+body[data-theme="crimson"] .screen-frame {
+  background:
+    radial-gradient(ellipse 56% 70% at 33% 12%, rgba(175, 78, 60, 0.2), transparent 64%),
+    radial-gradient(ellipse 42% 60% at 91% 30%, rgba(132, 51, 41, 0.15), transparent 62%),
+    radial-gradient(ellipse 70% 58% at 55% 110%, rgba(89, 32, 27, 0.25), transparent 64%),
+    linear-gradient(138deg, #1a0908 0%, #2a100e 48%, #180807 100%);
+}
+
+body[data-theme="crimson"] .screen-live-roll,
+body[data-theme="crimson"] .screen-winner-reveal,
+body[data-theme="crimson"] .screen-empty {
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 38%, rgba(172, 75, 57, 0.2), transparent 62%),
+    linear-gradient(145deg, #180807 0%, #2a100d 50%, #190907 100%);
+}
+
+body[data-event-theme="crimson"] .draw-overlay {
+  background:
+    radial-gradient(ellipse 58% 62% at 50% -15%, rgba(176, 79, 60, 0.28), transparent 65%),
+    radial-gradient(ellipse 40% 50% at 90% 100%, rgba(104, 38, 30, 0.32), transparent 62%),
+    linear-gradient(150deg, #170706 0%, #2a100d 48%, #190806 100%);
+}
+
+/* ----------------------------------------------------------------
+   Jade · 青黛
+   ---------------------------------------------------------------- */
+
+body[data-theme="jade"] {
+  --ink: #16251e;
+  --ink-2: #3d5649;
+  --ink-3: #728277;
+  --paper: #eef1e7;
+  --paper-2: #e6ebdd;
+  --paper-3: #d9e0cf;
+  --cream: #fbfcf5;
+  --white: #fdfef9;
+  --line: rgba(35, 60, 45, 0.14);
+  --line-strong: rgba(35, 60, 45, 0.27);
+  --gold: #b18b56;
+  --gold-2: #d9b881;
+  --gold-3: #eeddbe;
+  --amber: #2f5d4a;
+  --red: #8e4b3d;
+  --green: #2f5d4a;
+  --espresso: #10231b;
+  --espresso-2: #19352a;
+  --espresso-3: #234635;
+  --theme-accent: #2f5d4a;
+  --theme-accent-deep: #1d4032;
+  --theme-wash: rgba(47, 93, 74, 0.17);
+  --theme-deep: #08140e;
+}
+
+body.landing[data-theme="jade"] {
+  background:
+    radial-gradient(ellipse 70% 58% at 84% 3%, rgba(105, 143, 111, 0.26), transparent 62%),
+    radial-gradient(ellipse 50% 55% at 2% 72%, rgba(139, 160, 124, 0.18), transparent 65%),
+    linear-gradient(122deg, #f8f8f0 0%, #eef1e5 52%, #e2e8d7 100%);
+}
+
+body.checkin-page[data-theme="jade"] {
+  background:
+    radial-gradient(ellipse 68% 52% at 88% 4%, rgba(110, 147, 113, 0.24), transparent 64%),
+    radial-gradient(ellipse 44% 52% at 0% 80%, rgba(136, 154, 121, 0.17), transparent 64%),
+    linear-gradient(128deg, #f8f8f0, #edf0e3 54%, #dfe6d4);
+}
+
+body[data-theme="jade"] .hero-title em,
+body[data-theme="jade"] .checkin-title em {
+  color: var(--theme-accent);
+}
+
+body[data-theme="jade"] .hero-title em::after {
+  background: linear-gradient(90deg, rgba(47, 93, 74, 0.45), rgba(47, 93, 74, 0.04));
+}
+
+body[data-theme="jade"] .btn-gold {
+  background: linear-gradient(135deg, #c9a66f, #a07a43);
+  color: #1b1710;
+}
+
+body[data-theme="jade"] .btn-gold:hover {
+  background: linear-gradient(135deg, #d8b982, #ad854b);
+}
+
+body[data-theme="jade"] .art-sun {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(62, 89, 63, 0.08) 7px 8px),
+    radial-gradient(circle at 38% 34%, #d5d8ad, #8fa47e 55%, #58725c 100%);
+  box-shadow: inset -20px -18px 50px rgba(46, 71, 50, 0.22), 0 34px 80px -32px rgba(54, 82, 58, 0.4);
+}
+
+body[data-theme="jade"] .hero-stamp {
+  border-color: rgba(47, 93, 74, 0.4);
+  color: var(--theme-accent);
+}
+
+body[data-theme="jade"] .hero-stamp::before {
+  border-color: rgba(47, 93, 74, 0.3);
+}
+
+body.landing[data-theme="jade"] .invitation {
+  background:
+    radial-gradient(ellipse 60% 90% at 82% 14%, rgba(91, 127, 99, 0.21), transparent 62%),
+    linear-gradient(120deg, #0c1912 0%, #14271d 56%, #1b3828 100%);
+}
+
+body[data-theme="jade"] .checkin-event-card {
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(106, 143, 112, 0.23), transparent 65%),
+    linear-gradient(125deg, #0e1f17, #193126);
+}
+
+body[data-theme="jade"] .checkin-seal {
+  border-color: rgba(47, 93, 74, 0.35);
+  color: rgba(37, 73, 55, 0.7);
+}
+
+body[data-theme="jade"] .checkin-panel {
+  border-color: rgba(44, 66, 47, 0.15);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.6), transparent 50%),
+    rgba(252, 253, 246, 0.76);
+}
+
+body[data-theme="jade"] .event-ribbon {
+  background: rgba(250, 252, 244, 0.58);
+}
+
+body.ticket-page[data-theme="jade"] {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(92, 128, 99, 0.28), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 86% 80%, rgba(45, 84, 62, 0.28), transparent 60%),
+    linear-gradient(155deg, #09140e 0%, #15281e 48%, #0a1710 100%);
+}
+
+body.ticket-page[data-theme="jade"] .eticket {
+  --notch-color: #102118;
+}
+
+body[data-theme="jade"] .eticket-number strong,
+body[data-theme="jade"] .eticket-overline,
+body[data-theme="jade"] .eticket-kind span {
+  color: var(--theme-accent);
+}
+
+body[data-theme="jade"] .screen-frame {
+  background:
+    radial-gradient(ellipse 56% 70% at 33% 12%, rgba(94, 133, 101, 0.2), transparent 64%),
+    radial-gradient(ellipse 42% 60% at 91% 30%, rgba(60, 98, 70, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 58% at 55% 110%, rgba(35, 67, 49, 0.26), transparent 64%),
+    linear-gradient(138deg, #09130e 0%, #12251b 48%, #0a1610 100%);
+}
+
+body[data-theme="jade"] .screen-live-roll,
+body[data-theme="jade"] .screen-winner-reveal,
+body[data-theme="jade"] .screen-empty {
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 38%, rgba(92, 130, 98, 0.22), transparent 62%),
+    linear-gradient(145deg, #08120c 0%, #14261c 50%, #0a1510 100%);
+}
+
+body[data-event-theme="jade"] .draw-overlay {
+  background:
+    radial-gradient(ellipse 58% 62% at 50% -15%, rgba(93, 132, 100, 0.24), transparent 65%),
+    radial-gradient(ellipse 40% 50% at 90% 100%, rgba(30, 63, 44, 0.3), transparent 62%),
+    linear-gradient(150deg, #07110b 0%, #13251b 48%, #09150f 100%);
+}
+
+/* ----------------------------------------------------------------
+   Midnight · 午夜
+   ---------------------------------------------------------------- */
+
+body[data-theme="midnight"] {
+  --ink: #13232e;
+  --ink-2: #415866;
+  --ink-3: #74858f;
+  --paper: #e9eef1;
+  --paper-2: #e0e8ec;
+  --paper-3: #cfdade;
+  --cream: #f9fcfd;
+  --white: #fdfeff;
+  --line: rgba(27, 48, 60, 0.14);
+  --line-strong: rgba(27, 48, 60, 0.27);
+  --gold: #b8945c;
+  --gold-2: #dec38e;
+  --gold-3: #f0dfc0;
+  --amber: #345b78;
+  --red: #8e493f;
+  --green: #315d62;
+  --espresso: #0d1a24;
+  --espresso-2: #142837;
+  --espresso-3: #1c3648;
+  --theme-accent: #345b78;
+  --theme-accent-deep: #203e53;
+  --theme-wash: rgba(52, 91, 120, 0.17);
+  --theme-deep: #071016;
+}
+
+body.landing[data-theme="midnight"] {
+  background:
+    radial-gradient(ellipse 70% 58% at 84% 3%, rgba(87, 128, 156, 0.27), transparent 62%),
+    radial-gradient(ellipse 50% 55% at 2% 72%, rgba(125, 151, 166, 0.17), transparent 65%),
+    linear-gradient(122deg, #f5f8f9 0%, #e9eff2 52%, #dce5e9 100%);
+}
+
+body.checkin-page[data-theme="midnight"] {
+  background:
+    radial-gradient(ellipse 68% 52% at 88% 4%, rgba(89, 131, 159, 0.24), transparent 64%),
+    radial-gradient(ellipse 44% 52% at 0% 80%, rgba(124, 149, 164, 0.17), transparent 64%),
+    linear-gradient(128deg, #f5f8f9, #e8eef1 54%, #d9e3e8);
+}
+
+body[data-theme="midnight"] .hero-title em,
+body[data-theme="midnight"] .checkin-title em {
+  color: var(--theme-accent);
+}
+
+body[data-theme="midnight"] .hero-title em::after {
+  background: linear-gradient(90deg, rgba(52, 91, 120, 0.45), rgba(52, 91, 120, 0.04));
+}
+
+body[data-theme="midnight"] .btn-gold {
+  background: linear-gradient(135deg, #d2b277, #a98751);
+  color: #141a1d;
+}
+
+body[data-theme="midnight"] .btn-gold:hover {
+  background: linear-gradient(135deg, #dfc18a, #b7945c);
+}
+
+body[data-theme="midnight"] .art-sun {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(34, 61, 78, 0.09) 7px 8px),
+    radial-gradient(circle at 38% 34%, #dae4e9, #8fa7b5 55%, #526e7e 100%);
+  box-shadow: inset -20px -18px 50px rgba(32, 56, 71, 0.24), 0 34px 80px -32px rgba(44, 70, 87, 0.4);
+}
+
+body[data-theme="midnight"] .hero-stamp {
+  border-color: rgba(52, 91, 120, 0.4);
+  color: var(--theme-accent);
+}
+
+body[data-theme="midnight"] .hero-stamp::before {
+  border-color: rgba(52, 91, 120, 0.3);
+}
+
+body.landing[data-theme="midnight"] .invitation {
+  background:
+    radial-gradient(ellipse 60% 90% at 82% 14%, rgba(67, 104, 133, 0.22), transparent 62%),
+    linear-gradient(120deg, #09121a 0%, #0f202d 56%, #163245 100%);
+}
+
+body[data-theme="midnight"] .checkin-event-card {
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(77, 118, 146, 0.25), transparent 65%),
+    linear-gradient(125deg, #0b1720, #132632);
+}
+
+body[data-theme="midnight"] .checkin-seal {
+  border-color: rgba(52, 91, 120, 0.36);
+  color: rgba(36, 69, 88, 0.7);
+}
+
+body[data-theme="midnight"] .checkin-panel {
+  border-color: rgba(37, 61, 74, 0.15);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.62), transparent 50%),
+    rgba(250, 253, 254, 0.77);
+}
+
+body[data-theme="midnight"] .event-ribbon {
+  background: rgba(247, 251, 253, 0.58);
+}
+
+body.ticket-page[data-theme="midnight"] {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, rgba(72, 111, 138, 0.29), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 86% 80%, rgba(31, 63, 82, 0.3), transparent 60%),
+    linear-gradient(155deg, #071017 0%, #0f202b 48%, #09141b 100%);
+}
+
+body.ticket-page[data-theme="midnight"] .eticket {
+  --notch-color: #0d1c26;
+}
+
+body[data-theme="midnight"] .eticket-number strong,
+body[data-theme="midnight"] .eticket-overline,
+body[data-theme="midnight"] .eticket-kind span {
+  color: var(--theme-accent);
+}
+
+body[data-theme="midnight"] .screen-frame {
+  background:
+    radial-gradient(ellipse 56% 70% at 33% 12%, rgba(77, 118, 146, 0.21), transparent 64%),
+    radial-gradient(ellipse 42% 60% at 91% 30%, rgba(37, 72, 92, 0.16), transparent 62%),
+    radial-gradient(ellipse 70% 58% at 55% 110%, rgba(21, 47, 62, 0.26), transparent 64%),
+    linear-gradient(138deg, #060f15 0%, #0d1d28 48%, #08131a 100%);
+}
+
+body[data-theme="midnight"] .screen-live-roll,
+body[data-theme="midnight"] .screen-winner-reveal,
+body[data-theme="midnight"] .screen-empty {
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 38%, rgba(72, 109, 135, 0.22), transparent 62%),
+    linear-gradient(145deg, #060d12 0%, #0d1d27 50%, #081218 100%);
+}
+
+body[data-event-theme="midnight"] .draw-overlay {
+  background:
+    radial-gradient(ellipse 58% 62% at 50% -15%, rgba(75, 114, 141, 0.26), transparent 65%),
+    radial-gradient(ellipse 40% 50% at 90% 100%, rgba(20, 45, 60, 0.32), transparent 62%),
+    linear-gradient(150deg, #060d12 0%, #0e1f2b 48%, #071117 100%);
+}
+
+/* ----------------------------------------------------------------
+   Shared theme polish
+   ---------------------------------------------------------------- */
+
+body[data-theme="crimson"] .ticket-punch,
+body[data-theme="jade"] .ticket-punch,
+body[data-theme="midnight"] .ticket-punch {
+  background: var(--paper-2);
+}
+
+body[data-theme="crimson"] .title-dot,
+body[data-theme="jade"] .title-dot,
+body[data-theme="midnight"] .title-dot {
+  color: var(--theme-accent);
+}
+
+body[data-theme="crimson"] .invitation-qr-card,
+body[data-theme="jade"] .invitation-qr-card,
+body[data-theme="midnight"] .invitation-qr-card {
+  border-color: color-mix(in srgb, var(--theme-accent) 35%, transparent);
+}
+
+body[data-theme="crimson"] .eticket-footer,
+body[data-theme="jade"] .eticket-footer,
+body[data-theme="midnight"] .eticket-footer {
+  background: color-mix(in srgb, var(--theme-accent) 6%, transparent);
+}
+
+body[data-theme="crimson"] .screen-live-roll::before,
+body[data-theme="jade"] .screen-live-roll::before,
+body[data-theme="midnight"] .screen-live-roll::before {
+  color: rgba(255, 255, 255, 0.015);
+}

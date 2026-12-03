@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160d09">
+  <meta name="robots" content="noindex">
+  <title>现场大屏 · 咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="screen-page">
+  <div class="screen-frame" id="screenFrame">
+    <div class="screen-grain" aria-hidden="true"></div>
+    <div class="screen-ring ring-left" aria-hidden="true"></div>
+    <div class="screen-ring ring-right" aria-hidden="true"></div>
+
+    <header class="screen-header">
+      <div class="screen-brand">
+        <span class="screen-brand-mark">咖</span>
+        <div>
+          <strong>咖啡年会</strong>
+          <span>年度盛会 · 2026</span>
+        </div>
+      </div>
+
+      <div class="screen-event">
+        <span class="screen-event-name" id="screenEventName">2026 咖啡行业年会盛典</span>
+        <span class="screen-event-meta" id="screenEventMeta">12.20 / 周日 · 18:30 · 城市文化空间</span>
+      </div>
+
+      <div class="screen-header-right">
+        <span class="screen-live" id="screenLive"><span class="live-dot"></span><span id="screenLiveText">现场</span></span>
+        <span class="screen-clock" id="screenClock">18:30:00</span>
+        <button class="screen-sound" id="screenSoundButton" type="button" aria-pressed="false" aria-label="开启现场音效">
+          <span class="screen-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="screenSoundText">开启音效</span>
+        </button>
+        <button class="screen-fullscreen" id="fullscreenButton" type="button" aria-label="全屏显示">
+          <span></span><span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="screen-main" id="screenMain">
+      <section class="screen-stage" id="screenStage">
+        <div class="stage-orbit" aria-hidden="true">
+          <span class="orbit-circle orbit-circle-a"></span>
+          <span class="orbit-circle orbit-circle-b"></span>
+          <span class="orbit-star">✦</span>
+        </div>
+
+        <div class="coffee-stain coffee-stain-a" aria-hidden="true"></div>
+        <div class="coffee-stain coffee-stain-b" aria-hidden="true"></div>
+
+        <div class="stage-cup-art" aria-hidden="true">
+          <svg viewBox="0 0 280 280" fill="none">
+            <path class="cup-body" d="M62 106h118v43c0 37-26 66-59 66s-59-29-59-66v-43Z" stroke="currentColor" stroke-width="1.3"/>
+            <path class="cup-handle" d="M180 122h15c27 0 47 20 47 44s-20 44-47 44h-20" stroke="currentColor" stroke-width="1.3"/>
+            <path class="cup-rim" d="M62 106h118" stroke="currentColor" stroke-width="1.3"/>
+            <path class="cup-saucer" d="M39 220h159M55 232h126" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <path class="cup-steam steam-a" d="M98 84c-15-17 13-27-2-46" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="cup-steam steam-b" d="M128 86c-15-18 13-29-2-48" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="cup-steam steam-c" d="M158 84c-15-17 13-27-2-46" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <span class="coffee-bean coffee-bean-a" aria-hidden="true">
+          <svg viewBox="0 0 30 42" fill="none">
+            <ellipse cx="15" cy="21" rx="10" ry="17" transform="rotate(-28 15 21)" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M11 6c-5 9-4 21 5 29" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="coffee-bean coffee-bean-b" aria-hidden="true">
+          <svg viewBox="0 0 30 42" fill="none">
+            <ellipse cx="15" cy="21" rx="10" ry="17" transform="rotate(25 15 21)" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M19 6c5 9 4 21-5 29" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <span class="stage-side-caption" aria-hidden="true">慢烘咖啡 · 好运发生 · 始于 2016</span>
+
+        <div class="stage-topline">
+          <span class="stage-bean" aria-hidden="true">
+            <svg viewBox="0 0 30 42" fill="none">
+              <ellipse cx="15" cy="21" rx="10" ry="17" transform="rotate(-28 15 21)" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M11 6c-5 9-4 21 5 29" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="stage-eyebrow" id="stageEyebrow">即将开始</span>
+          <span class="stage-index" id="stageIndex">第 01 轮</span>
+        </div>
+
+        <div class="stage-emblem" id="stageEmblem">✦</div>
+
+        <h1 class="stage-title" id="stageTitle">今晚的幸运，<br>马上揭晓。</h1>
+
+        <div class="stage-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 30 42" fill="none">
+            <ellipse cx="15" cy="21" rx="8" ry="14" transform="rotate(-28 15 21)" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M12 9c-4 7-3 17 4 24" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="stage-prize" id="stagePrize">等待第一轮抽奖</p>
+
+        <div class="stage-count">
+          <strong id="stageCount">—</strong>
+          <div>
+            <span>位幸运儿</span>
+            <small id="stageCountLabel">本轮抽取</small>
+          </div>
+        </div>
+
+        <div class="stage-status" id="stageStatus">
+          <span class="status-pulse"></span>
+          <span id="stageStatusText">等待开启</span>
+        </div>
+
+        <div class="stage-upnext" id="stageUpnext" hidden>
+          <span>下一轮</span>
+          <strong id="stageUpnextText">—</strong>
+        </div>
+      </section>
+
+      <aside class="screen-aside">
+        <section class="screen-winners" id="screenWinners">
+          <div class="winners-head">
+            <div>
+              <span class="panel-eyebrow">幸运来宾</span>
+              <h2 id="winnersTitle">今晚的幸运儿</h2>
+            </div>
+            <span class="winners-count" id="winnersCount">00</span>
+          </div>
+          <div class="winners-list" id="winnersList">
+            <div class="winners-empty">
+              <span class="empty-star">✦</span>
+              <p>等待第一个名字<br>被今晚念到</p>
+            </div>
+          </div>
+          <div class="winners-foot">
+            <span id="winnersMeta">每轮从未中奖来宾中抽取</span>
+            <span>祝你好运</span>
+          </div>
+        </section>
+
+        <section class="screen-qr" id="screenQrPanel">
+          <div class="screen-qr-box">
+            <img id="screenQr" alt="活动签到二维码" width="300" height="300">
+          </div>
+          <div class="screen-qr-copy">
+            <span>现场入口</span>
+            <strong id="screenQrTitle">扫码签到</strong>
+            <p id="screenQrDesc">领取你的电子抽奖券</p>
+            <div class="screen-qr-stat">
+              <strong id="screenCheckedIn">0</strong>
+              <span>位来宾已入场</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="screen-footer">
+      <div class="screen-ticker">
+        <span class="ticker-label">❖ 幸运时刻 · 新鲜萃取</span>
+        <div class="ticker-window">
+          <div class="ticker-track" id="tickerTrack">
+            <span>好咖啡，好运气。</span>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer-meta">
+        <span id="footerEventCode">CG2026</span>
+        <span>咖啡年会 · 保留所有权利</span>
+      </div>
+    </footer>
+
+    <div class="screen-live-roll" id="screenLiveRoll" hidden aria-live="off">
+      <div class="live-roll-glow" aria-hidden="true"></div>
+      <div class="live-roll-head">
+        <span class="panel-eyebrow">现场抽奖 · 幸运正在发生</span>
+        <span class="live-roll-round" id="screenRollRound">第 01 轮</span>
+      </div>
+      <div class="live-roll-river" id="screenRollRiver" aria-hidden="true"></div>
+      <div class="live-roll-center">
+        <span class="live-roll-kicker">名字正在飞速划过</span>
+        <strong id="screenRollName">—</strong>
+        <small id="screenRollDept">—</small>
+        <span class="live-roll-no" id="screenRollTicket">编号 —</span>
+      </div>
+      <div class="live-roll-foot">
+        <span id="screenRollPrize">—</span>
+        <span class="live-roll-status"><i></i>抽取中 · 等待停止</span>
+      </div>
+    </div>
+
+    <div class="screen-winner-reveal" id="screenWinnerReveal" hidden>
+      <div class="winner-reveal-rays" aria-hidden="true"></div>
+      <div class="winner-reveal-glow" aria-hidden="true"></div>
+      <div class="winner-reveal-head">
+        <span class="panel-eyebrow">恭喜中奖</span>
+        <span class="winner-reveal-round" id="winnerRevealRound">幸运时刻</span>
+      </div>
+      <div class="winner-reveal-body">
+        <span class="winner-reveal-kicker">今晚的幸运儿</span>
+        <div class="winner-reveal-names" id="winnerRevealNames"></div>
+        <div class="winner-reveal-prize" id="winnerRevealPrize">—</div>
+      </div>
+      <div class="winner-reveal-foot">
+        <span>好咖啡，好运气。</span>
+        <span>掌声送给今晚的幸运儿</span>
+      </div>
+    </div>
+
+    <div class="screen-audio-gate" id="screenAudioGate" hidden>
+      <div class="audio-gate-card">
+        <div class="audio-gate-icon" aria-hidden="true">
+          <span class="audio-ring audio-ring-a"></span>
+          <span class="audio-ring audio-ring-b"></span>
+          <span class="audio-gate-note">♪</span>
+        </div>
+        <span class="panel-eyebrow">现场音效</span>
+        <h2>请先开启<br>现场声音。</h2>
+        <p>浏览器需要一次点击才能播放抽奖音乐和祝贺掌声。<br>开启后，每次开奖都会自动播放。</p>
+        <div class="audio-gate-actions">
+          <button class="btn btn-gold btn-lg" id="screenAudioEnable" type="button">开启音效并继续 <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-light" id="screenAudioSkip" type="button">静音进入大屏</button>
+        </div>
+        <span class="audio-gate-hint">开启后可随时点击右上角「音效开」关闭</span>
+      </div>
+    </div>
+
+    <div class="screen-empty" id="screenEmpty" hidden>
+      <div class="empty-emblem">✦</div>
+      <span class="panel-eyebrow">咖啡年会</span>
+      <h1>正在准备今晚的幸运。</h1>
+      <p id="screenEmptyText">请稍候，活动信息即将呈现。</p>
+    </div>
+  </div>
+
+  <audio id="screenMusic" src="/assets/draw-music.wav" loop preload="auto"></audio>
+  <audio id="screenDrawCue" src="/assets/draw-cue.wav" preload="auto"></audio>
+  <audio id="screenCheer" src="/assets/winner-cheer.wav" preload="auto"></audio>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/screen.js" defer></script>
+</body>
+</html>

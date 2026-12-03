@@ -1,0 +1,786 @@
+/* ================================================================
+   Check-in
+   ================================================================ */
+
+.checkin-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 68% 52% at 88% 4%, rgba(216, 174, 121, 0.38), transparent 64%),
+    radial-gradient(ellipse 44% 52% at 0% 80%, rgba(203, 169, 129, 0.22), transparent 64%),
+    linear-gradient(128deg, #f7f1e7, #f2e9db 54%, #ead9c4);
+}
+
+.checkin-texture {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.checkin-page .public-header,
+.checkin-page main,
+.checkin-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.checkin-header {
+  animation: fadeIn 0.8s ease both;
+}
+
+.checkin-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: var(--green);
+}
+
+.checkin-live-label .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: softPulse 2.2s infinite;
+}
+
+.checkin-layout {
+  display: grid;
+  width: min(1200px, calc(100% - 64px));
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 470px);
+  align-items: start;
+  gap: clamp(40px, 6vw, 92px);
+  margin-inline: auto;
+  padding: 46px 0 92px;
+}
+
+/* ----------------------------------------------------------------
+   Intro
+   ---------------------------------------------------------------- */
+
+.checkin-intro {
+  position: relative;
+  padding-top: 20px;
+  animation: fadeUp 0.9s 0.05s var(--ease) both;
+}
+
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.24em;
+  color: var(--ink-2);
+}
+
+.intro-kicker .kicker-line {
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.checkin-title {
+  font-family: var(--serif);
+  font-size: clamp(52px, 5.7vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+
+.checkin-title em {
+  font-style: normal;
+  color: #a96034;
+}
+
+.checkin-lede {
+  margin-top: 20px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.checkin-event-card {
+  position: relative;
+  max-width: 560px;
+  margin-top: 34px;
+  overflow: hidden;
+  padding: 25px 27px 22px;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(190, 139, 78, 0.22), transparent 65%),
+    linear-gradient(125deg, #281a12, #342117);
+  color: var(--cream);
+  box-shadow: 0 32px 64px -40px rgba(45, 27, 16, 0.8);
+}
+
+.checkin-event-card::after {
+  content: "LUCKY";
+  position: absolute;
+  right: -11px;
+  bottom: -25px;
+  font-family: var(--serif);
+  font-size: 86px;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+}
+
+.event-card-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.event-code {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: rgba(244, 236, 223, 0.35);
+}
+
+.checkin-event-card h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  margin-top: 17px;
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.4vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+.event-details {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 36px;
+  margin-top: 18px;
+}
+
+.event-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-details span {
+  font-size: 6.5px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  color: rgba(244, 236, 223, 0.34);
+}
+
+.event-details strong {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(244, 236, 223, 0.76);
+}
+
+.event-counter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 236, 223, 0.1);
+}
+
+.event-counter > div:not(.counter-divider) {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.event-counter strong {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.event-counter span {
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  color: rgba(244, 236, 223, 0.4);
+}
+
+.counter-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(244, 236, 223, 0.12);
+}
+
+.checkin-quote {
+  position: relative;
+  max-width: 390px;
+  margin: 34px 0 0 4px;
+  padding-left: 34px;
+}
+
+.checkin-quote::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 8px;
+  width: 1px;
+  background: rgba(185, 133, 72, 0.35);
+}
+
+.quote-mark {
+  position: absolute;
+  top: -11px;
+  left: -6px;
+  font-family: var(--serif);
+  font-size: 46px;
+  line-height: 1;
+  color: rgba(185, 133, 72, 0.45);
+}
+
+.checkin-quote p {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.checkin-seal {
+  position: absolute;
+  right: 2%;
+  bottom: 48px;
+  display: flex;
+  width: 104px;
+  height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid rgba(110, 72, 41, 0.35);
+  border-radius: 50%;
+  color: rgba(91, 58, 34, 0.7);
+  transform: rotate(11deg);
+  animation: floatY 8s ease-in-out infinite;
+}
+
+.checkin-seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(110, 72, 41, 0.28);
+  border-radius: 50%;
+}
+
+.checkin-seal span {
+  font-size: 5.5px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+
+.checkin-seal strong {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* ----------------------------------------------------------------
+   Panel
+   ---------------------------------------------------------------- */
+
+.checkin-panel {
+  position: relative;
+  width: 100%;
+  margin-top: 8px;
+  padding: 34px;
+  border: 1px solid rgba(83, 53, 32, 0.13);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), transparent 50%),
+    rgba(255, 250, 242, 0.72);
+  box-shadow:
+    0 40px 80px -48px rgba(67, 41, 23, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.65) inset;
+  backdrop-filter: blur(12px);
+  animation: fadeUp 1s 0.14s var(--ease) both;
+}
+
+.panel-loading {
+  display: flex;
+  min-height: 410px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px;
+}
+
+.panel-loading .skeleton {
+  display: block;
+}
+
+.panel-state {
+  display: flex;
+  min-height: 410px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px 4px;
+}
+
+.state-symbol {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 24px;
+  border: 1px solid rgba(185, 133, 72, 0.4);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.panel-state h2 {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.panel-state p {
+  max-width: 350px;
+  margin: 12px 0 24px;
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--ink-3);
+}
+
+.panel-head .eyebrow {
+  margin-bottom: 13px;
+}
+
+.panel-head h2 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.panel-head > p {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+#checkinForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 26px;
+}
+
+#checkinForm .input {
+  height: 52px;
+  background: rgba(255, 255, 255, 0.48);
+}
+
+#checkinForm .btn {
+  margin-top: 5px;
+}
+
+#checkinForm .form-note {
+  margin-top: 3px;
+}
+
+.form-error {
+  margin-top: -3px;
+}
+
+.panel-foot {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.panel-foot strong {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.panel-foot-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ----------------------------------------------------------------
+   Ticket state
+   ---------------------------------------------------------------- */
+
+.ticket-state {
+  animation: fadeUp 0.7s var(--ease) both;
+}
+
+.ticket-success-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.success-medallion {
+  position: relative;
+  display: grid;
+  width: 49px;
+  height: 49px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(185, 133, 72, 0.45);
+  border-radius: 50%;
+  background: rgba(185, 133, 72, 0.09);
+  color: #9a6933;
+  animation: medallionIn 0.6s 0.1s var(--ease) both;
+}
+
+.success-medallion::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px dashed rgba(185, 133, 72, 0.25);
+  border-radius: 50%;
+}
+
+.success-medallion span {
+  font-size: 18px;
+}
+
+@keyframes medallionIn {
+  from { opacity: 0; transform: scale(0.5) rotate(-30deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.ticket-success-head .eyebrow {
+  margin-bottom: 4px;
+  color: #95703f;
+}
+
+.ticket-success-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 29px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.ticket-success-head h2 span {
+  color: var(--gold);
+}
+
+.ticket-success-head p {
+  margin-top: 3px;
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.checkin-panel .eticket {
+  --notch-color: #f6ede1;
+}
+
+.ticket-actions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.ticket-actions .btn {
+  min-height: 45px;
+  padding: 0 14px;
+  font-size: 10.5px;
+}
+
+.ticket-save-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 15px;
+  font-size: 8.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.ticket-save-note span {
+  color: var(--gold);
+}
+
+/* ----------------------------------------------------------------
+   Footer
+   ---------------------------------------------------------------- */
+
+.checkin-footer {
+  display: flex;
+  width: min(1200px, calc(100% - 64px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-inline: auto;
+  padding: 23px 0 35px;
+  border-top: 1px solid var(--line);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  color: var(--ink-3);
+}
+
+/* ----------------------------------------------------------------
+   Responsive
+   ---------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .checkin-layout {
+    gap: 44px;
+  }
+
+  .checkin-title {
+    font-size: 58px;
+  }
+
+  .checkin-seal {
+    display: none;
+  }
+
+  .event-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 920px) {
+  .checkin-layout {
+    width: min(680px, calc(100% - 40px));
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 22px;
+    padding-bottom: 60px;
+  }
+
+  .checkin-intro {
+    padding-top: 0;
+  }
+
+  .checkin-title {
+    font-size: clamp(43px, 8vw, 58px);
+  }
+
+  .checkin-lede br {
+    display: none;
+  }
+
+  .checkin-event-card {
+    max-width: none;
+    margin-top: 24px;
+  }
+
+  .checkin-quote {
+    display: none;
+  }
+
+  .checkin-seal {
+    display: flex;
+    right: 10px;
+    bottom: -12px;
+    width: 82px;
+    height: 82px;
+  }
+
+  .checkin-seal span {
+    font-size: 4.8px;
+  }
+
+  .checkin-seal strong {
+    font-size: 16px;
+  }
+
+  .checkin-panel {
+    margin-top: 0;
+  }
+
+  .checkin-footer {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 560px) {
+  .checkin-layout {
+    width: calc(100% - 28px);
+    gap: 22px;
+    padding-top: 12px;
+    padding-bottom: 44px;
+  }
+
+  .checkin-header {
+    padding: 18px 0 10px;
+  }
+
+  .checkin-live-label {
+    display: none;
+  }
+
+  .checkin-title {
+    font-size: clamp(39px, 11.6vw, 47px);
+  }
+
+  .intro-kicker {
+    margin-bottom: 16px;
+    font-size: 7.4px;
+    letter-spacing: 0.17em;
+  }
+
+  .checkin-lede {
+    margin-top: 14px;
+    font-size: 11.5px;
+  }
+
+  .checkin-lede br {
+    display: block;
+  }
+
+  .checkin-event-card {
+    margin-top: 18px;
+    padding: 19px 19px 17px;
+    border-radius: 14px;
+  }
+
+  .checkin-event-card h2 {
+    margin-top: 11px;
+    font-size: 21px;
+  }
+
+  .event-details {
+    margin-top: 13px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 9px 20px;
+  }
+
+  .event-details strong {
+    font-size: 9px;
+  }
+
+  .event-counter {
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+
+  .event-counter strong {
+    font-size: 17px;
+  }
+
+  .event-counter span {
+    font-size: 7px;
+  }
+
+  .counter-divider {
+    height: 12px;
+  }
+
+  .checkin-seal {
+    display: none;
+  }
+
+  .checkin-panel {
+    padding: 24px 19px;
+    border-radius: 21px;
+  }
+
+  .panel-head .eyebrow {
+    font-size: 8px;
+  }
+
+  .panel-head h2 {
+    font-size: 29px;
+  }
+
+  .panel-head > p {
+    font-size: 10.5px;
+  }
+
+  #checkinForm {
+    margin-top: 22px;
+    gap: 13px;
+  }
+
+  .panel-foot {
+    font-size: 6.8px;
+  }
+
+  .ticket-success-head {
+    align-items: flex-start;
+  }
+
+  .ticket-success-head h2 {
+    font-size: 23px;
+  }
+
+  .ticket-success-head p {
+    font-size: 8.5px;
+  }
+
+  .success-medallion {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ticket-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-actions .btn-ghost {
+    order: 2;
+  }
+
+  .checkin-footer {
+    width: calc(100% - 28px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 6px;
+    padding-bottom: 24px;
+  }
+
+  .checkin-page .nav-admin {
+    font-size: 9px;
+    padding: 0 11px;
+  }
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241712">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="咖啡行业年会抽奖系统主办方控制台。">
+  <title>控制台 · 咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="admin-page">
+  <!-- LOGIN -->
+  <div class="login-view" id="loginView">
+    <div class="login-visual">
+      <div class="login-visual-inner">
+        <a class="brand on-dark" href="/" aria-label="咖啡年会首页">
+          <span class="brand-mark">咖</span>
+          <span class="brand-copy">
+            <strong>咖啡年会</strong>
+            <span>年会抽奖 · 控制台</span>
+          </span>
+        </a>
+
+        <div class="login-copy">
+          <span class="eyebrow eyebrow-light">主办方控制台 · 2026</span>
+          <h1>让今晚的<br><em>每一次心跳</em><br>都有回响。</h1>
+          <p>活动创建、现场签到、奖品与轮次、实时开奖，<br>都在同一个安静的掌控之中。</p>
+        </div>
+
+        <div class="login-orbit" aria-hidden="true">
+          <span class="login-orbit-ring ring-a"></span>
+          <span class="login-orbit-ring ring-b"></span>
+          <span class="login-orbit-word">好运</span>
+          <span class="login-orbit-star">✦</span>
+        </div>
+
+        <div class="login-host-ticket" aria-hidden="true">
+          <span class="host-ticket-top">主办方通行证</span>
+          <strong>主办方<br>控制台</strong>
+          <span class="host-ticket-code">控制台 · 2026</span>
+        </div>
+
+        <div class="login-visual-foot">
+          <span>咖啡年会 · 年度盛会</span>
+          <span>好咖啡，好运气。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-panel-top">
+        <a class="login-back" href="/">返回活动首页 <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="login-form-wrap">
+        <span class="eyebrow">欢迎回来</span>
+        <h2>主办方登录</h2>
+        <p class="login-sub">输入管理密码，进入今晚的控制台。</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="adminPassword">管理密码 <span class="field-hint">仅限主办方</span></label>
+            <div class="input-wrap">
+              <input class="input" id="adminPassword" name="password" type="password" autocomplete="current-password" placeholder="请输入管理密码" required>
+              <button class="password-toggle" id="passwordToggle" type="button">显示</button>
+            </div>
+          </div>
+          <p class="field-error" id="loginError" hidden></p>
+          <button class="btn btn-primary btn-lg btn-block" id="loginButton" type="submit">
+            <span>进入控制台</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="login-hint">
+          <span aria-hidden="true">◌</span>
+          仅限活动主办方使用。首次登录后请及时在「系统设置」中修改初始密码；如忘记密码，请联系系统管理员。
+        </p>
+      </div>
+
+      <div class="login-panel-foot">
+        <span>© 2026 咖啡行业年会</span>
+        <span>安全登录</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="admin-shell" id="appView" hidden>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-top">
+        <a class="brand on-dark" href="/" aria-label="咖啡年会首页">
+          <span class="brand-mark">咖</span>
+          <span class="brand-copy">
+            <strong>咖啡年会</strong>
+            <span>年会抽奖 · 控制台</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="关闭菜单">×</button>
+      </div>
+
+      <nav class="admin-nav" aria-label="控制台导航">
+        <button class="admin-nav-item is-active" data-view="overview" type="button">
+          <span class="nav-index">01</span>
+          <span class="nav-copy"><strong>活动总览</strong><em>活动</em></span>
+          <span class="nav-mark">↗</span>
+        </button>
+        <button class="admin-nav-item" data-view="checkin" type="button">
+          <span class="nav-index">02</span>
+          <span class="nav-copy"><strong>签到台</strong><em>现场</em></span>
+          <span class="nav-mark">↗</span>
+        </button>
+        <button class="admin-nav-item" data-view="prizes" type="button">
+          <span class="nav-index">03</span>
+          <span class="nav-copy"><strong>奖品与轮次</strong><em>配置</em></span>
+          <span class="nav-mark">↗</span>
+        </button>
+        <button class="admin-nav-item" data-view="draw" type="button">
+          <span class="nav-index">04</span>
+          <span class="nav-copy"><strong>抽奖现场</strong><em>开奖</em></span>
+          <span class="nav-mark">↗</span>
+        </button>
+        <button class="admin-nav-item" data-view="settings" type="button">
+          <span class="nav-index">05</span>
+          <span class="nav-copy"><strong>系统设置</strong><em>系统</em></span>
+          <span class="nav-mark">↗</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-event" id="sidebarEvent">
+        <span class="sidebar-event-label">当前活动</span>
+        <strong id="sidebarEventName">—</strong>
+        <span id="sidebarEventMeta">—</span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="connection-state">
+          <span class="connection-dot"></span>
+          <span>系统运行中</span>
+        </div>
+        <button class="sidebar-logout" id="logoutButton" type="button">退出登录 <span aria-hidden="true">↗</span></button>
+        <span class="sidebar-version">咖啡年会抽奖系统 · V1.0</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="打开菜单">
+            <span></span><span></span>
+          </button>
+          <div class="event-switcher">
+            <span class="topbar-label">当前活动</span>
+            <select id="eventSelect" aria-label="切换活动"></select>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="password-warning" id="passwordWarning" hidden>初始密码待修改</span>
+          <label class="topbar-qr-toggle" id="topbarQrToggle" hidden title="只控制大屏是否显示二维码，不影响签到">
+            <span class="topbar-qr-copy">
+              <strong>大屏二维码</strong>
+              <small id="topbarQrState">显示中</small>
+            </span>
+            <span class="switch">
+              <input id="topbarScreenQrToggle" type="checkbox">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+          <span class="topbar-status" id="topbarStatus"><span class="dot"></span><span>签到中</span></span>
+          <a class="topbar-link" href="/" target="_blank" rel="noopener">前台 <span aria-hidden="true">↗</span></a>
+          <button class="topbar-logout" id="topbarLogout" type="button">退出</button>
+        </div>
+      </header>
+
+      <main class="admin-content" id="adminContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- 抽奖 OVERLAY -->
+  <div class="draw-overlay" id="drawOverlay" hidden>
+    <div class="draw-overlay-bg" aria-hidden="true"></div>
+    <div class="draw-overlay-head">
+      <div class="brand on-dark">
+        <span class="brand-mark">咖</span>
+        <span class="brand-copy">
+          <strong>咖啡年会</strong>
+          <span>年会抽奖 · 现场</span>
+        </span>
+      </div>
+      <div class="draw-meta">
+        <span id="drawMetaKicker">准备抽奖</span>
+        <span class="draw-meta-sep"></span>
+        <span id="drawMetaCount">0 位来宾</span>
+      </div>
+      <div class="draw-header-actions">
+        <button class="draw-sound is-on" id="drawSoundButton" type="button" aria-pressed="true" aria-label="关闭抽奖声音">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="drawSoundText">声音开</span>
+        </button>
+        <button class="draw-close" id="drawClose" type="button" aria-label="关闭抽奖舞台">×</button>
+      </div>
+    </div>
+
+    <div class="draw-overlay-body">
+      <div class="draw-name-river" id="drawNameRiver" aria-hidden="true"></div>
+      <div class="draw-preline">
+        <span class="draw-live-dot"></span>
+        <span id="drawStageLabel">幸运时刻</span>
+      </div>
+      <h1 class="draw-title" id="drawTitle">幸运，正在路上。</h1>
+      <p class="draw-prize-line" id="drawPrizeLine">—</p>
+
+      <div class="draw-roller" id="drawRoller" aria-live="polite">
+        <div class="draw-slot placeholder"><span class="slot-no">编号 —</span><strong>?</strong><small>等待开始</small></div>
+      </div>
+
+      <div class="draw-controls" id="drawControls">
+        <button class="draw-launch" id="startDrawBtn" type="button">
+          <span class="draw-launch-ring"></span>
+          <span class="draw-launch-label">开启本轮抽奖</span>
+          <span class="draw-launch-sub">开始抽奖</span>
+        </button>
+      </div>
+
+      <div class="draw-after" id="drawAfter" hidden>
+        <button class="btn btn-gold" id="drawAnotherBtn" type="button" hidden>抽取下一位 <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-gold" id="drawNextBtn" type="button" hidden>继续下一轮 <span class="arrow" aria-hidden="true">→</span></button>
+        <a class="btn btn-light" id="drawScreenLink" href="#" target="_blank" rel="noopener">打开现场大屏 <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-light" id="drawFinishBtn" type="button">完成</button>
+      </div>
+
+      <p class="draw-hint" id="drawHint">点击后开始抽取，结果将实时同步至现场大屏</p>
+      <p class="draw-error" id="drawError" hidden></p>
+    </div>
+
+    <div class="draw-overlay-foot">
+      <span>咖啡年会 · 年度盛会</span>
+      <span>好咖啡，好运气。</span>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modalHost" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+
+  <audio id="drawMusic" src="/assets/draw-music.wav" loop preload="auto"></audio>
+  <audio id="drawCue" src="/assets/draw-cue.wav" preload="auto"></audio>
+  <audio id="winnerCheer" src="/assets/winner-cheer.wav" preload="auto"></audio>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

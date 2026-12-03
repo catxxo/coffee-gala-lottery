@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>页面不存在 · 咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    .not-found {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 30px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 25%, rgba(216, 174, 121, 0.28), transparent 65%),
+        var(--paper);
+    }
+    .not-found .mark {
+      display: grid;
+      width: 82px;
+      height: 82px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--gold);
+    }
+    .not-found h1 {
+      font-family: var(--serif);
+      font-size: clamp(44px, 8vw, 72px);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+    .not-found p {
+      max-width: 400px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <div class="mark">✦</div>
+    <span class="eyebrow">404 · 页面未找到</span>
+    <h1>这一页，<br>没有被幸运选中。</h1>
+    <p>你访问的页面不存在或已经被移走。回到活动首页，继续今晚的好运。</p>
+    <a class="btn btn-primary" href="/">返回首页 <span class="arrow" aria-hidden="true">→</span></a>
+  </main>
+</body>
+</html>

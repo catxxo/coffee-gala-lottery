@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdf">
+  <meta name="description" content="扫码签到，领取你的专属电子抽奖券。">
+  <title>扫码签到 · 咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/ticket.css">
+  <link rel="stylesheet" href="/css/checkin.css">
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="checkin-page">
+  <div class="checkin-texture" aria-hidden="true"></div>
+
+  <header class="public-header checkin-header">
+    <a class="brand" href="/" aria-label="咖啡年会首页">
+      <span class="brand-mark">咖</span>
+      <span class="brand-copy">
+        <strong>咖啡年会</strong>
+        <span>行业盛会 · 年度抽奖</span>
+      </span>
+    </a>
+    <nav class="public-nav" aria-label="导航">
+      <span class="checkin-live-label"><span class="dot"></span> 现场签到</span>
+      <a class="nav-admin" href="/">返回首页 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="checkin-layout">
+    <section class="checkin-intro">
+      <div class="intro-kicker">
+        <span class="kicker-line"></span>
+        <span>一封好运邀请</span>
+      </div>
+
+      <h1 class="checkin-title">
+        今晚，<br>
+        <em>好运</em>有你的<br>
+        一张券。
+      </h1>
+
+      <p class="checkin-lede">
+        用十秒钟签到，换一整晚的期待。<br>
+        你的名字，值得被今晚念到。
+      </p>
+
+      <div class="checkin-event-card">
+        <div class="event-card-status">
+          <span class="pill pill-dark" id="eventStatusPill"><span class="dot"></span><span id="eventStatusText">签到进行中</span></span>
+          <span class="event-code" id="eventCodeLabel">CG2026</span>
+        </div>
+        <h2 id="eventName">2026 咖啡行业年会盛典</h2>
+        <div class="event-details">
+          <div>
+            <span>时间</span>
+            <strong id="eventDate">2026.12.20 周日 18:30</strong>
+          </div>
+          <div>
+            <span>地点</span>
+            <strong id="eventVenue">城市文化空间</strong>
+          </div>
+        </div>
+        <div class="event-counter">
+          <div>
+            <strong id="eventCheckinCount">—</strong>
+            <span>位来宾已签到</span>
+          </div>
+          <div class="counter-divider"></div>
+          <div>
+            <strong id="eventPrizeCount">—</strong>
+            <span>份好礼</span>
+          </div>
+          <div class="counter-divider"></div>
+          <div>
+            <strong id="eventRoundCount">—</strong>
+            <span>轮抽奖</span>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="checkin-quote">
+        <span class="quote-mark">“</span>
+        <p>一杯咖啡的时间，<br>等一个名字被念到。</p>
+      </blockquote>
+
+      <div class="checkin-seal" aria-hidden="true">
+        <span>入场券</span>
+        <strong>✦</strong>
+        <span>幸运来宾</span>
+      </div>
+    </section>
+
+    <section class="checkin-panel" id="checkinPanel" aria-live="polite">
+      <div class="panel-loading" id="stateLoading">
+        <span class="skeleton" style="width: 96px; height: 10px;"></span>
+        <span class="skeleton" style="width: 70%; height: 34px; margin-top: 18px;"></span>
+        <span class="skeleton" style="width: 100%; height: 50px; margin-top: 36px;"></span>
+        <span class="skeleton" style="width: 100%; height: 50px; margin-top: 14px;"></span>
+        <span class="skeleton" style="width: 100%; height: 52px; margin-top: 26px;"></span>
+      </div>
+
+      <div class="panel-state" id="stateError" hidden>
+        <div class="state-symbol">!</div>
+        <span class="eyebrow no-rule">提示</span>
+        <h2>没有找到这场活动</h2>
+        <p id="errorText">请确认你扫描的是本场活动的签到二维码。</p>
+        <a class="btn btn-primary" href="/">返回首页</a>
+      </div>
+
+      <div class="panel-state" id="stateClosed" hidden>
+        <div class="state-symbol">✦</div>
+        <span class="eyebrow no-rule">签到已关闭</span>
+        <h2>签到通道已关闭</h2>
+        <p>本场活动的签到已经结束。如果你已经领取过抽奖券，可以在手机里找到它；如有疑问请联系现场工作人员。</p>
+        <button class="btn btn-ghost" id="findTicketBtn" type="button" hidden>找回我的抽奖券</button>
+      </div>
+
+      <div class="form-card" id="stateForm" hidden>
+        <div class="panel-head">
+          <span class="eyebrow">现场签到 · 01</span>
+          <h2>领取你的<br>电子抽奖券。</h2>
+          <p>填写以下信息，即刻生成专属入场券。<br>本场所有抽奖轮次，一券通用。</p>
+        </div>
+
+        <form id="checkinForm" novalidate>
+          <div class="field">
+            <label for="nameInput">你的姓名 <span class="field-hint">必填</span></label>
+            <input class="input" id="nameInput" name="name" type="text" maxlength="24" autocomplete="name" placeholder="请填写真实姓名" required>
+            <p class="field-error" id="nameError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="phoneInput">手机号码 <span class="field-hint">用于签到核验</span></label>
+            <input class="input" id="phoneInput" name="phone" type="tel" maxlength="11" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号码" required>
+            <p class="field-error" id="phoneError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="departmentInput">所属部门 <span class="field-hint">选填</span></label>
+            <input class="input" id="departmentInput" name="department" type="text" maxlength="30" autocomplete="organization" placeholder="例如：品牌中心">
+          </div>
+
+          <p class="field-error form-error" id="formError" hidden></p>
+
+          <button class="btn btn-primary btn-lg btn-block" id="checkinSubmit" type="submit">
+            <span>领取抽奖券</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <p class="form-note">
+            <span aria-hidden="true">◌</span>
+            签到即视为同意将以上信息仅用于本场活动签到与抽奖，活动结束后不做其他用途。
+          </p>
+        </form>
+
+        <div class="panel-foot">
+          <span>已有 <strong id="panelCount">0</strong> 位来宾入场</span>
+          <span class="panel-foot-rule"></span>
+          <span>祝你好运</span>
+        </div>
+      </div>
+
+      <div class="ticket-state" id="stateTicket" hidden>
+        <div class="ticket-success-head">
+          <div class="success-medallion" aria-hidden="true">
+            <span>✓</span>
+          </div>
+          <div>
+            <span class="eyebrow no-rule" id="ticketEyebrow">已入场</span>
+            <h2>欢迎入场，<span id="ticketGuestName">来宾</span></h2>
+            <p id="ticketHelperText">这是你的专属电子抽奖券，请留在手机里。</p>
+          </div>
+        </div>
+
+        <div id="ticketMount"></div>
+
+        <div class="ticket-actions">
+          <button class="btn btn-primary" id="viewFullTicket" type="button">查看完整抽奖券 <span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="btn btn-ghost" id="restartCheckin" type="button">不是我，重新登记</button>
+        </div>
+
+        <p class="ticket-save-note">
+          <span aria-hidden="true">✦</span>
+          建议截图保存。开奖时向工作人员出示此券或二维码即可。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="checkin-footer">
+    <span>咖啡年会 · 年度盛会</span>
+    <span>好咖啡，好运气。</span>
+  </footer>
+
+  <div class="public-loader" id="pageLoader" aria-hidden="true">
+    <span></span><span></span>
+  </div>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/ticket-card.js" defer></script>
+  <script src="/js/checkin.js" defer></script>
+</body>
+</html>

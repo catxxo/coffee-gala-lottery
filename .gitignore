@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+.artifacts/
+.upload-prep/
+data/db.json
+data/db.json.*.tmp
+data/db.json.corrupt-*
+public/uploads/
+*.log
+.DS_Store
+Thumbs.db

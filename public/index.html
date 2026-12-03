@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdf">
+  <meta name="description" content="咖啡行业年会抽奖系统 · 扫码签到，领取专属电子抽奖券，现场大屏见证好运发生。">
+  <title>咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="landing">
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <header class="public-header landing-header">
+    <a class="brand" href="/" aria-label="咖啡年会首页">
+      <span class="brand-mark">咖</span>
+      <span class="brand-copy">
+        <strong>咖啡年会</strong>
+        <span>行业盛会 · 年度抽奖</span>
+      </span>
+    </a>
+    <nav class="public-nav" aria-label="主导航">
+      <a class="nav-hide-mobile" href="#ritual">活动流程</a>
+      <a class="nav-hide-mobile" href="#invitation">签到入口</a>
+      <a class="nav-admin" href="/admin">主办方登录 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-line"></span>
+          <span>咖啡年会 · 年度盛会</span>
+        </div>
+
+        <h1 class="hero-title">
+          把这一年的<br>
+          <em>好运气</em><br>
+          留到今晚<span class="title-dot">。</span>
+        </h1>
+
+        <p class="hero-lede">
+          扫码入场，领取一张只属于你的电子抽奖券。<br>
+          咖啡、老友与一整晚的好运，都已就位。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" id="heroCta" href="#invitation">
+            <span>领取我的抽奖券</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="hero-text-link" href="#ritual">
+            <span>看看今晚怎么玩</span>
+            <span class="down-mark" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-meta" id="heroMeta">
+          <div class="hero-meta-item">
+            <strong id="metaSeats">—</strong>
+            <span>位来宾已入场</span>
+          </div>
+          <div class="hero-meta-sep"></div>
+          <div class="hero-meta-item">
+            <strong id="metaPrizes">—</strong>
+            <span>份好礼待揭晓</span>
+          </div>
+          <div class="hero-meta-sep"></div>
+          <div class="hero-meta-item">
+            <strong id="metaRounds">—</strong>
+            <span>轮幸运时刻</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="art-glow"></div>
+
+        <div class="hero-ticket">
+          <div class="ticket-top">
+            <div class="ticket-brand">
+              <span class="ticket-s">咖</span>
+              <div>
+                <strong>咖啡年会</strong>
+                <span>年度盛会 · 2026</span>
+              </div>
+            </div>
+            <span class="ticket-admit">入场券</span>
+          </div>
+
+          <div class="ticket-main">
+            <span class="ticket-overline">幸运入场券</span>
+            <div class="ticket-occasion">年度<br>幸运入场券</div>
+            <div class="ticket-event">
+              <span id="heroEventName">2026 咖啡行业年会盛典</span>
+              <span id="heroEventMeta">12.20 / 周日 · 18:30</span>
+            </div>
+          </div>
+
+          <div class="ticket-stub">
+            <div class="ticket-qr-wrap">
+              <img id="heroQr" alt="活动签到二维码" width="100" height="100">
+            </div>
+            <div class="ticket-stub-copy">
+              <span>扫码签到</span>
+              <strong id="heroEventCode">CG2026</strong>
+              <small>扫码领取专属抽奖券</small>
+            </div>
+            <div class="ticket-number">
+              <span>编号</span>
+              <strong>??</strong>
+            </div>
+          </div>
+
+          <div class="ticket-punch punch-left"></div>
+          <div class="ticket-punch punch-right"></div>
+        </div>
+
+        <div class="hero-stamp">
+          <span>好运</span>
+          <strong>整晚</strong>
+          <span>与你相伴</span>
+        </div>
+        <span class="art-caption">向下浏览</span>
+        <span class="art-vertical">好运眷顾此刻</span>
+      </div>
+    </section>
+
+    <section class="event-ribbon container" id="eventRibbon" hidden>
+      <div class="ribbon-status">
+        <span class="pill pill-live"><span class="dot"></span><span id="ribbonStatus">签到进行中</span></span>
+      </div>
+      <div class="ribbon-event">
+        <span class="ribbon-label">当前活动</span>
+        <strong id="ribbonName">2026 咖啡行业年会盛典</strong>
+        <span class="ribbon-meta" id="ribbonMeta">12.20 / 周日 · 18:30 · 城市文化空间</span>
+      </div>
+      <div class="ribbon-actions">
+        <span class="ribbon-code" id="ribbonCode">CG2026</span>
+        <a class="ribbon-link" id="ribbonLink" href="#invitation">进入活动 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="ritual container" id="ritual">
+      <div class="ritual-head">
+        <div>
+          <span class="eyebrow">入场流程</span>
+          <h2>一张券，<br>交换一整晚的期待。</h2>
+        </div>
+        <p class="ritual-intro">
+          不需要纸笔，也不用排队。到场后花十秒钟留下名字，
+          剩下的，交给今晚的运气。
+        </p>
+      </div>
+
+      <div class="ritual-grid">
+        <article class="ritual-card" style="--delay: 0ms">
+          <div class="ritual-number">01</div>
+          <div class="ritual-icon scan-icon" aria-hidden="true">
+            <span class="scan-corner top-left"></span>
+            <span class="scan-corner top-right"></span>
+            <span class="scan-corner bottom-left"></span>
+            <span class="scan-corner bottom-right"></span>
+            <span class="scan-line"></span>
+            <span class="scan-dots">▦</span>
+          </div>
+          <h3>扫码入场</h3>
+          <p>用手机扫描现场的签到二维码，进入本场活动的专属签到页。</p>
+          <span class="ritual-tag">第一步</span>
+        </article>
+
+        <article class="ritual-card" style="--delay: 90ms">
+          <div class="ritual-number">02</div>
+          <div class="ritual-icon ticket-icon" aria-hidden="true">
+            <div class="mini-ticket">
+              <span>咖</span>
+              <i></i>
+              <em>Nº 0026</em>
+            </div>
+          </div>
+          <h3>领取抽奖券</h3>
+          <p>填写姓名与手机号，即刻生成带有独立编号的电子抽奖券。</p>
+          <span class="ritual-tag">第二步</span>
+        </article>
+
+        <article class="ritual-card" style="--delay: 180ms">
+          <div class="ritual-number">03</div>
+          <div class="ritual-icon star-icon" aria-hidden="true">
+            <span class="star-rays"></span>
+            <span class="star-core">✦</span>
+          </div>
+          <h3>等待幸运降临</h3>
+          <p>现场大屏逐轮开奖，每一张券，都可能是今晚的压轴故事。</p>
+          <span class="ritual-tag">第三步</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="invitation" id="invitation">
+      <div class="invitation-inner container">
+        <div class="invitation-copy">
+          <span class="eyebrow eyebrow-light">你的邀请函</span>
+          <h2>今晚的座位，<br><em>为你留着。</em></h2>
+          <p>
+            扫码签到之后，你会得到一张专属电子抽奖券。
+            请把它留在手机里，开奖时它会替你说话。
+          </p>
+          <div class="invitation-detail" id="invitationDetail">
+            <div>
+              <span>时间</span>
+              <strong id="inviteDate">2026.12.20 周日 18:30</strong>
+            </div>
+            <div>
+              <span>地点</span>
+              <strong id="inviteVenue">城市文化空间</strong>
+            </div>
+          </div>
+          <a class="btn btn-gold btn-lg" id="inviteCta" href="#">
+            <span>现在签到</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="invitation-note">签到即视为同意仅将信息用于本场抽奖活动</p>
+        </div>
+
+        <div class="invitation-qr-card">
+          <div class="invitation-qr-inner">
+            <span class="qr-label">扫码入场</span>
+            <div class="invite-qr-frame">
+              <img id="inviteQr" alt="扫码签到二维码" width="240" height="240">
+              <span class="qr-corner tl"></span>
+              <span class="qr-corner tr"></span>
+              <span class="qr-corner bl"></span>
+              <span class="qr-corner br"></span>
+            </div>
+            <strong id="inviteEventName">2026 咖啡行业年会盛典</strong>
+            <span class="invite-code" id="inviteCode">活动编号 · CG2026</span>
+          </div>
+          <div class="invitation-qr-foot">
+            <span>请保留这张券</span>
+            <span>✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="other-events container" id="otherEvents" hidden>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">更多相聚</span>
+          <h2>最近的相聚</h2>
+        </div>
+        <p>每一场活动，都有独立的一套签到与抽奖。</p>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="public-footer container">
+    <div>
+      <div class="footer-signature">好咖啡，好运气。</div>
+      <p>© 2026 咖啡行业年会抽奖系统</p>
+    </div>
+    <div class="footer-right">
+      <a class="link-arrow" href="/admin">主办方入口 <span aria-hidden="true">↗</span></a>
+      <p>为难忘之夜而设计。</p>
+    </div>
+  </footer>
+
+  <div class="public-loader" id="pageLoader" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/landing.js" defer></script>
+</body>
+</html>

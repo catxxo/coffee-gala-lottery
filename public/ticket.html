@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d120d">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="你的专属电子抽奖券。">
+  <title>我的抽奖券 · 咖啡行业年会抽奖</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/ticket.css">
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body class="ticket-page">
+  <header class="public-header">
+    <a class="brand" href="/" aria-label="咖啡年会首页">
+      <span class="brand-mark">咖</span>
+      <span class="brand-copy">
+        <strong>咖啡年会</strong>
+        <span>行业盛会 · 年度抽奖</span>
+      </span>
+    </a>
+    <nav class="public-nav" aria-label="导航">
+      <a class="nav-admin" id="backToEvent" href="/">返回活动 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="ticket-main">
+    <div class="ticket-page-head" id="ticketPageHead">
+      <span class="eyebrow no-rule">你的幸运抽奖券</span>
+      <h1>这张券，<br>今晚见。</h1>
+      <p id="ticketPageSub">请将屏幕亮度调高，向工作人员出示此券。</p>
+    </div>
+
+    <div class="ticket-stage" id="ticketStage" aria-live="polite">
+      <div class="ticket-loading">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <span>正在取出你的抽奖券</span>
+      </div>
+    </div>
+
+    <div class="ticket-page-actions" id="ticketActions" hidden>
+      <button class="btn btn-gold" id="copyTicketLink" type="button">复制抽奖券链接</button>
+      <a class="btn btn-ghost" id="eventCheckinLink" href="/">返回活动页面 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="ticket-page-note" id="ticketPageNote" hidden>此券仅限本人使用 · 请勿转发给他人</p>
+  </main>
+
+  <footer class="ticket-page-footer">
+    <span>咖啡年会 · 年度盛会</span>
+    <span>好咖啡，好运气。</span>
+  </footer>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/ticket-card.js" defer></script>
+  <script src="/js/ticket.js" defer></script>
+</body>
+</html>

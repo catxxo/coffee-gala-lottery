@@ -1,0 +1,19 @@
+{
+  "name": "coffee-gala-lottery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "咖啡行业年会抽奖系统 · 扫码签到、电子抽奖券、奖品轮次与抽奖大屏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}
